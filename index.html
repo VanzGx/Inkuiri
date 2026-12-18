@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Inkuiri</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <p class="label">PORTAL BELAJAR</p>
+      <h1>Portal Inkuiri</h1>
+      <p>Pilih mata pelajaran, lihat penugasan, dan kumpulkan karyamu.</p>
+      <a class="tombol" href="#kirim">Kumpulkan Tugas</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== MENU MATA PELAJARAN ===== -->
+    <section id="mapel">
+      <h2>Mata Pelajaran</h2>
+
+      <input type="radio" name="mapel" id="pipas" checked>
+      <input type="radio" name="mapel" id="prd">
+
+      <nav class="menu">
+        <label for="pipas">PIPAS</label>
+        <label for="prd">Produktif</label>
+      </nav>
+
+      <!-- ---------- PIPAS ---------- -->
+      <div class="isi isi-pipas">
+        <p class="kosong">Belum ada penugasan untuk PIPAS.</p>
+
+        <!-- CONTOH KARTU HASIL SISWA (salin, hapus tanda komentar, lalu ganti isinya)
+        <article class="kartu">
+          <h3>Judul Hasil Belajar</h3>
+          <p class="kecil">Oleh Nama · Kelas</p>
+          <a class="tombol kecilbtn" href="https://USERNAME.github.io/REPO/pipas/nama/" target="_blank">Buka Website</a>
+          <details>
+            <summary>Lihat pratinjau</summary>
+            <iframe src="https://USERNAME.github.io/REPO/pipas/nama/" loading="lazy" title="Website Nama"></iframe>
+          </details>
+        </article>
+        -->
+      </div>
+
+      <!-- ---------- PRODUKTIF ---------- -->
+      <div class="isi isi-prd">
+        <p class="kosong">Belum ada penugasan untuk Produktif.</p>
+      </div>
+    </section>
+
+    <!-- ===== KUMPULKAN LEWAT GITHUB ===== -->
+    <section id="kirim">
+      <h2>Kumpulkan Tugas</h2>
+      <p>Isi keterangan tugas di bawah, lalu klik Kirim. Kamu akan diarahkan ke GitHub untuk menyelesaikan pengiriman.</p>
+
+      <!-- GANTI USERNAME dan REPO dengan milik Anda -->
+      <form action="https://github.com/USERNAME/REPO/issues/new" method="get" target="_blank">
+
+        <label>Mata pelajaran
+          <select name="labels">
+            <option value="PIPAS">PIPAS</option>
+            <option value="Produktif">Produktif</option>
+          </select>
+        </label>
+
+        <label>Judul tugas
+          <input type="text" name="title" placeholder="Contoh: Budi - X-A - Laporan Praktik" required>
+        </label>
+
+        <label>Keterangan tugas
+          <textarea name="body" rows="5" placeholder="Jelaskan tugasmu. Tempel link hasil (website, video, Google Drive) di sini jika ada." required></textarea>
+        </label>
+
+        <button type="submit">Kirim</button>
+      </form>
+
+      <p class="kecil">Perlu upload file (foto, PDF, dokumen)?
+        <a href="https://github.com/USERNAME/REPO/upload/main" target="_blank">Upload ke GitHub</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>Portal Inkuiri · Belajar dengan bertanya</footer>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+* { box-sizing: border-box; }
+
+:root {
+  --gelap: #0f172a;
+  --aksen: #0d9488;
+  --teks: #1e293b;
+  --abu: #64748b;
+  --garis: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: #f8fafc;
+  color: var(--teks);
+  line-height: 1.65;
+}
+
+.wrap { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+header {
+  padding: 64px 0;
+  color: white;
+  background: var(--gelap);
+  border-bottom: 4px solid var(--aksen);
+}
+header h1 { margin: 4px 0 8px; font-size: 2.2rem; letter-spacing: -0.5px; }
+header p { color: #cbd5e1; margin: 0 0 20px; }
+header .label { color: #5eead4; font-size: .75rem; letter-spacing: 2px; font-weight: 600; margin-bottom: 0; }
+
+.tombol, button {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--aksen);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s;
+}
+.tombol:hover, button:hover { background: #0f766e; }
+.kecilbtn { padding: 6px 14px; font-size: .85rem; }
+
+main { margin-top: 32px; }
+
+section {
+  background: white;
+  padding: 28px;
+  margin-bottom: 24px;
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+}
+h2 { margin-top: 0; font-size: 1.25rem; }
+h3 { margin: 0; font-size: 1.05rem; }
+.kecil { color: var(--abu); font-size: .875rem; margin: 2px 0 10px; }
+a { color: var(--aksen); }
+
+details {
+  margin: 8px 0;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+}
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 8px 0 0; color: var(--abu); }
+
+/* ===== MENU MATA PELAJARAN (tanpa JavaScript) ===== */
+input[type=radio] { display: none; }
+
+.menu { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--garis); }
+.menu label {
+  padding: 10px 18px;
+  color: var(--abu);
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+.menu label:hover { color: var(--teks); }
+
+/* tab yang dipilih */
+#pipas:checked ~ .menu label[for=pipas],
+#prd:checked   ~ .menu label[for=prd] { color: var(--aksen); border-bottom-color: var(--aksen); }
+
+/* hanya tampilkan isi pelajaran yang dipilih */
+.isi { display: none; }
+#pipas:checked ~ .isi-pipas,
+#prd:checked   ~ .isi-prd { display: block; }
+
+.kosong { padding: 28px; text-align: center; color: var(--abu); background: #f8fafc; border: 1px dashed var(--garis); border-radius: 8px; }
+
+.kartu { margin: 14px 0; padding: 18px; border: 1px solid var(--garis); border-radius: 8px; }
+iframe { width: 100%; height: 320px; margin-top: 10px; border: 1px solid var(--garis); border-radius: 6px; background: white; }
+
+/* ===== FORMULIR ===== */
+form { display: grid; gap: 16px; margin-bottom: 8px; }
+label { font-weight: 600; font-size: .9rem; }
+input[type=text], select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+  background: white;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #99f6e4; border-color: var(--aksen); }
+form button { justify-self: start; }
+
+footer { text-align: center; padding: 24px; color: var(--abu); font-size: .875rem; }
